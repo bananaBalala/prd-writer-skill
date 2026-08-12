@@ -1,0 +1,13 @@
+interface:
+  display_name: "项目级 PRD 编写（团队安全版）"
+  short_description: "把授权项目资料整理为可评审、可核对的项目级 PRD"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  default_prompt: "使用 $prd-project-writer-team-safe，仅基于当前任务授权资料检查上下文和项目边界，再整理为从项目全貌到核心模块的精简评审版 PRD；需要核对具体改动时，按功能位置补充轻量模块需求明细，并按需标记专项评审与效果观察口径。"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
