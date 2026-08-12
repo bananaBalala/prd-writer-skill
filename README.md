@@ -33,7 +33,7 @@ prd-project-writer-team-safe/
 ${CODEX_HOME:-$HOME/.codex}/skills/prd-project-writer-team-safe
 ```
 
-安装后可通过 `$prd-project-writer-team-team-safe` 显式调用。
+安装后可通过 `$prd-project-writer-team-safe` 显式调用。
 
 ### 其他 AI IDE 或 Agent
 
