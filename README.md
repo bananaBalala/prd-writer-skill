@@ -1,6 +1,8 @@
 # PRD Project Writer · Team Safe
 
-一套面向 Codex / ChatGPT Work 的通用 PRD 编写 Skill，用于把已授权的项目资料整理为精简、可评审的模块级、项目级或立项型 PRD。
+一套可供 AI IDE、智能体（Agent）及支持自定义指令的工作环境使用的通用 PRD 编写能力包，用于把已授权的项目资料整理为精简、可评审的模块级、项目级或立项型 PRD。
+
+仓库采用 Codex Skill 目录结构组织，但方法、模板和参考资料不依赖单一产品。除 Codex 外，也可接入支持自定义 Skill、Rules、Agent Instructions 或项目级上下文的 IDE 与 Agent；具体加载和调用方式以所用工具的机制为准。
 
 ## 核心能力
 
@@ -21,7 +23,9 @@ prd-project-writer-team-safe/
 └── references/
 ```
 
-## 安装
+## 接入方式
+
+### Codex
 
 将 `prd-project-writer-team-safe` 目录复制到 Codex Skills 目录：
 
@@ -29,13 +33,28 @@ prd-project-writer-team-safe/
 ${CODEX_HOME:-$HOME/.codex}/skills/prd-project-writer-team-safe
 ```
 
-安装后可通过 `$prd-project-writer-team-safe` 显式调用。
+安装后可通过 `$prd-project-writer-team-team-safe` 显式调用。
+
+### 其他 AI IDE 或 Agent
+
+若所用工具支持自定义 Skill、Rules、Agent Instructions 或项目级上下文，可按其要求接入：
+
+1. 将 `SKILL.md` 作为主指令文件；
+2. 保留 `references/`、`assets/`、`agents/` 的相对目录关系；
+3. 在工具的规则目录、Agent 配置或项目上下文中加载主指令；
+4. 若工具不支持自动读取引用文件，可按 `SKILL.md` 中的路由说明手动提供对应参考资料。
+
+不同工具的目录规范和触发语法可能不同，本仓库不保证未经适配即可直接安装。
 
 ## 使用示例
 
+通用调用方式：
+
 ```text
-使用 $prd-project-writer-team-safe，基于当前提供的项目背景、会议结论和现有流程，整理一份可用于产研评审的项目级 PRD。资料不足的部分请列为待确认，不要补猜。
+请使用 PRD Project Writer，基于当前提供的项目背景、会议结论和现有流程，整理一份可用于产研评审的项目级 PRD。资料不足的部分请列为待确认，不要补猜。
 ```
+
+在支持 Skill 名称调用的环境中，也可显式指定 `$prd-project-writer-team-safe`。
 
 ## 安全边界
 
